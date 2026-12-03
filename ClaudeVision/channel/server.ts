@@ -531,4 +531,4 @@ log(`   Dashboard:  http://localhost:${PORT}`)
 log(`   Enter token in iOS app → Settings → Channel Token`)
 
 // Auto-open dashboard in default browser
-Bun.spawn(['open', `http://localhost:${PORT}`], { stdout: 'ignore', stderr: 'ignore' })
+try { Bun.spawn(process.platform === 'win32' ? ['cmd', '/c', 'start', '', `http://localhost:${PORT}`] : ['open', `http://localhost:${PORT}`], { stdout: 'ignore', stderr: 'ignore' }) } catch {}
