@@ -16,11 +16,12 @@ jobs:
       - name: Build (no signing)
         working-directory: ClaudeVision/ios
         run: |
+          set -o pipefail
           xcodebuild -project ClaudeVision.xcodeproj -scheme ClaudeVision \
             -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build | tail -60
+            build 2>&1 | tail -80
           test -d build/Build/Products/Release-iphoneos/ClaudeVision.app
       - name: Package IPA
         working-directory: ClaudeVision/ios
