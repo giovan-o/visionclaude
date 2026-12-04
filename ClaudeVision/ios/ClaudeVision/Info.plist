@@ -31,6 +31,7 @@
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_http._tcp</string>
+		<string>_bonjour._tcp</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>VisionClaude uses Bluetooth to connect to Meta Ray-Ban Smart Glasses.</string>
@@ -59,6 +60,7 @@
 	<array>
 		<string>audio</string>
 		<string>bluetooth-peripheral</string>
+		<string>bluetooth-central</string>
 		<string>external-accessory</string>
 	</array>
 	<key>UILaunchScreen</key>

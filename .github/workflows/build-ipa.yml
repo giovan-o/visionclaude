@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ClaudeVision.app Payload/
+          codesign --force --sign - --entitlements ClaudeVision/ClaudeVision.entitlements Payload/ClaudeVision.app
+          codesign -d --entitlements - Payload/ClaudeVision.app || true
           zip -qry VisionClaude-unsigned.ipa Payload
           ls -la VisionClaude-unsigned.ipa
       - uses: actions/upload-artifact@v4
